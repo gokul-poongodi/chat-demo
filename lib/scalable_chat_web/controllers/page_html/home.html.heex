@@ -1,0 +1,35 @@
+<main class="min-h-dvh flex items-center justify-center bg-base-200 p-6">
+  <div class="w-full max-w-sm">
+    <h1 class="text-xl font-semibold">Scalable Chat</h1>
+    <p class="mt-1 text-sm opacity-70">
+      Phoenix PubSub over a 3-node BEAM cluster. Pick any name to join.
+    </p>
+
+    <p :if={Phoenix.Flash.get(@flash, :error)} class="mt-4 text-sm text-error">
+      {Phoenix.Flash.get(@flash, :error)}
+    </p>
+
+    <form action={~p"/session"} method="post" class="mt-6 space-y-3">
+      <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+      <input
+        type="text"
+        name="username"
+        placeholder="alice"
+        autocomplete="off"
+        autofocus
+        required
+        class="input input-bordered w-full"
+      />
+      <button type="submit" class="btn btn-primary w-full">Join chat</button>
+    </form>
+
+    <div class="mt-6 text-xs opacity-60 leading-relaxed space-y-2">
+      <p>Served by <span class="font-mono">{node()}</span></p>
+      <p>
+        Open this on two ports (4000 / 4001 / 4002) as two different users to see
+        cross-node delivery. Sign in as the same user in several tabs to see
+        multi-session.
+      </p>
+    </div>
+  </div>
+</main>
